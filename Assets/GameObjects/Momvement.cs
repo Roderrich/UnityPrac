@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 public class Momvement : MonoBehaviour
 {
     Vector2 MoveVector = Vector2.zero;
+    public float Speed = 5;
     InputActionMap MovemetInput; //MAKING OF VARIABLES
     Rigidbody2D RB; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,8 +20,6 @@ public class Momvement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Vector2 Move = Vector2.one;
-
         MovemetInput.actionTriggered +=
             context =>
             {
@@ -42,7 +41,11 @@ public class Momvement : MonoBehaviour
         {
             Debug.Log("Runnin");
             Debug.Log(MoveVector);
-            RB.AddForce(MoveVector * 5);
+            RB.AddForce(new Vector2(MoveVector.x, 0) * Speed * Time.deltaTime);
         }        
+        if (MoveVector.y >= 1)
+            {
+            RB.AddForce(new Vector2(0, MoveVector.y) * 10);
+        }
     }
 }

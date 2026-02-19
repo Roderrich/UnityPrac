@@ -547,8 +547,8 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_LinearDamping: 1.5
+  m_AngularDamping: 1
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -573,6 +573,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a017d64d2a67d448847726feb691616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  Speed: 1000
 --- !u!212 &1943343168
 SpriteRenderer:
   m_ObjectHideFlags: 0

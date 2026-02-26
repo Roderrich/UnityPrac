@@ -29,7 +29,6 @@ public class Momvement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Jump();
         movement();
 
         MovemetInput.actionTriggered +=
@@ -67,6 +66,10 @@ public class Momvement : MonoBehaviour
              RB.AddForce(new Vector2(0, MoveVector.y) * 10);
          }*/
     }
+    private void FixedUpdate()
+    {
+        Jump();
+    }
     private void movement()
     {
        /* MovemetInput.actionTriggered +=
@@ -99,41 +102,35 @@ public class Momvement : MonoBehaviour
     }
     private void Jump()
     {
-        MovemetInput.actionTriggered +=
-            context =>
+        if (MovemetInput.FindAction("Jump").WasPressedThisFrame())
+        {
+            // Button was just pressed
+            Debug.Log("Jump");
+            isJumping = true;
+            jumpTimer = JumpTime;
+            RB.AddForce(new Vector2(MoveVector.x, JumpForce),ForceMode2D.Impulse);
+        }
+        if (MovemetInput.FindAction("Jump").IsInProgress())
+        {
+            RB.AddForce(new Vector2(MoveVector.x, JumpForce)); // why not running -,- 
+                                                                   // Button is pressed
+            /* if (jumpTimer > 0 && isJumping)
+                {
+                    Debug.Log("Jumping");
+                    Debug.Log(isJumping);
+                    RB.AddForce(new Vector2(MoveVector.x, JumpForce) * 5);
+                    //jumpTimer -= Time.deltaTime;
+                }*/
+            /*  else
             {
-                if (context.action.WasPressedThisFrame() && context.action.name == "Jump")
-                {
-                    // Button was just pressed
-                    Debug.Log("Jump");
-                    isJumping = true;
-                    jumpTimer = JumpTime;
-                    RB.AddForce(new Vector2(MoveVector.x, JumpForce));
-                }
-                if (context.action.IsInProgress() && context.action.name == "Jump")
-                {
-                    RB.AddForce(new Vector2(MoveVector.x, JumpForce) * 5); // why not running -,- 
-                    // Button is pressed
-                        /* if (jumpTimer > 0 && isJumping)
-                         {
-                             Debug.Log("Jumping");
-                             Debug.Log(isJumping);
-                             RB.AddForce(new Vector2(MoveVector.x, JumpForce) * 5);
-                             //jumpTimer -= Time.deltaTime;
-                         }*/
-                  /*  else
-                    {
-                     isJumping = false;
-                    }*/
-                }
-                if ((context.action.WasCompletedThisFrame() || context.action.WasReleasedThisFrame()) && context.action.name == "Jump")
-                {
-                    Debug.Log("StopJumping");
-                    // Button Released
-                    RB.AddForce(new Vector2(MoveVector.x, 0));
-                    isJumping = false;
-                }
-            };
-
-     }
+                isJumping = false;
+            }*/
+        }
+        if (MovemetInput.FindAction("Jump").WasReleasedThisFrame())
+        {
+            Debug.Log("StopJumping");
+            // Button Released
+            isJumping = false;
+        }
+    }
 }

@@ -102,7 +102,7 @@ public class Momvement : MonoBehaviour
     }
     private void Jump()
     {
-        if (MovemetInput.FindAction("Jump").WasPressedThisFrame())
+        if (MovemetInput.FindAction("Jump").WasPressedThisFrame()) //updates per fixed frame atm and not every frame so it does not trigger properly (possibility find a switch to do)
         {
             // Button was just pressed
             Debug.Log("Jump");

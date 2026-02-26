@@ -574,7 +574,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   Speed: 1000
-  JumpForce: 100
+  JumpForce: 1
   JumpTime: 0.3
 --- !u!212 &1943343168
 SpriteRenderer:
